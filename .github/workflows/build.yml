@@ -9,9 +9,13 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: 8.7 }
-      - run: unzip CatSolver.zip
-      - run: cd CatSolver && gradle assembleDebug
+      - name: Build
+        run: |
+          mkdir proj
+          unzip -q CatSolver.zip -d proj
+          cd "$(dirname "$(find proj -name settings.gradle.kts | head -1)")"
+          gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: CatSolver-apk
-          path: CatSolver/app/build/outputs/apk/debug/app-debug.apk
+          path: proj/**/app-debug.apk
